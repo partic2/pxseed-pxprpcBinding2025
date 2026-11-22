@@ -23,6 +23,11 @@ export class Invoker{
   let __v2=await __v1!.call() as any;
   return __v2;
  }
+ async getServiceContext():Promise<RpcExtendClientObject>{
+  let __v1=await this.ensureFunc('getServiceContext','->o');
+  let __v2=await __v1!.call() as any;
+  return __v2;
+ }
  async registerBroadcastReceiver(receiver:RpcExtendClientObject,filter:string):Promise<void>{
   let __v1=await this.ensureFunc('registerBroadcastReceiver','os->');
   let __v2=await __v1!.call(receiver,filter);
@@ -80,9 +85,15 @@ export class Invoker{
   let __v2=await __v1!.call(b) as any;
   return __v2;
  }
- async copyAssets(sourceDir:string,destinationDir:string):Promise<void>{
+ async copyAssets(sourceDir:string,destinationDir:string):Promise<string>{
    let __v1=await this.ensureFunc('copyAssets','ss->s');
-   let __v2=await __v1!.call();
+   let __v2=await __v1!.call(sourceDir,destinationDir) as any;
+   return __v2;
+ }
+ async readApkAssetAsText(fileName:string):Promise<string>{
+  let __v1=await this.ensureFunc('readApkAssetAsText','s->s');
+  let __v2=await __v1!.call(fileName) as any;
+  return __v2;
  }
  async close():Promise<void>{
   let __v1=await this.ensureFunc('close','->');

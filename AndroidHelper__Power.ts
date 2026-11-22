@@ -30,6 +30,26 @@ export class Invoker{
   let __v2=await __v1!.call() as any;
   return __v2;
  }
+ async describeBattery():Promise<Uint8Array>{
+  let __v1=await this.ensureFunc('describeBattery','->b');
+  let __v2=await __v1!.call() as any;
+  return __v2;
+ }
+ async isInteractive():Promise<boolean>{
+  let __v1=await this.ensureFunc('isInteractive','->c');
+  let __v2=await __v1!.call() as any;
+  return __v2;
+ }
+ async isPowerSaveMode():Promise<boolean>{
+  let __v1=await this.ensureFunc('isPowerSaveMode','->c');
+  let __v2=await __v1!.call() as any;
+  return __v2;
+ }
+ async isDeviceIdleMode():Promise<boolean>{
+  let __v1=await this.ensureFunc('isDeviceIdleMode','->c');
+  let __v2=await __v1!.call() as any;
+  return __v2;
+ }
  async close():Promise<void>{
   let __v1=await this.ensureFunc('close','->');
   let __v2=await __v1!.call();

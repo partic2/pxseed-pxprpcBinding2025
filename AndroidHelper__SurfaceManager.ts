@@ -42,6 +42,10 @@ export class Invoker{
   let __v2=await __v1!.call(width,height,format) as any;
   return __v2;
  }
+ async closeImageReader(reader:RpcExtendClientObject):Promise<void>{
+  let __v1=await this.ensureFunc('closeImageReader','o->');
+  let __v2=await __v1!.call(reader);
+ }
  async getImageInfo2(img:RpcExtendClientObject):Promise<[number,number,number,string]>{
   let __v1=await this.ensureFunc('getImageInfo2','o->iiis');
   let __v2=await __v1!.call(img) as any;
@@ -57,8 +61,8 @@ export class Invoker{
   let __v2=await __v1!.call(reader) as any;
   return __v2;
  }
- async waitForImageAvailable(reader:RpcExtendClientObject):Promise<RpcExtendClientObject>{
-  let __v1=await this.ensureFunc('waitForImageAvailable','o->o');
+ async waitForImageAvailable(reader:RpcExtendClientObject):Promise<boolean>{
+  let __v1=await this.ensureFunc('waitForImageAvailable','o->c');
   let __v2=await __v1!.call(reader) as any;
   return __v2;
  }
@@ -79,6 +83,11 @@ export class Invoker{
  }
  async getPlaneBufferData(img:RpcExtendClientObject,planeIndex:number):Promise<Uint8Array>{
   let __v1=await this.ensureFunc('getPlaneBufferData','oi->b');
+  let __v2=await __v1!.call(img,planeIndex) as any;
+  return __v2;
+ }
+ async getPlaneBufferDataProps(img:RpcExtendClientObject,planeIndex:number):Promise<[BigInt,number,number]>{
+  let __v1=await this.ensureFunc('getPlaneBufferDataProps','oi->lii');
   let __v2=await __v1!.call(img,planeIndex) as any;
   return __v2;
  }

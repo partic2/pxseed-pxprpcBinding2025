@@ -13,10 +13,6 @@ export class Invoker{
  async ensureFunc(name:string,typedecl:string){
     return await getRpcFunctionOn(this.rpc__client!,this.RemoteName+'.'+name, typedecl);
  }
- async initDefault():Promise<void>{
-  let __v1=await this.ensureFunc('initDefault','->');
-  let __v2=await __v1!.call();
- }
  async close():Promise<void>{
   let __v1=await this.ensureFunc('close','->');
   let __v2=await __v1!.call();

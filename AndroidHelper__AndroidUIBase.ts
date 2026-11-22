@@ -20,9 +20,18 @@ export class Invoker{
   let __v1=await this.ensureFunc('close','->');
   let __v2=await __v1!.call();
  }
- async indexOf(arr:RpcExtendClientObject,val:RpcExtendClientObject):Promise<number>{
-  let __v1=await this.ensureFunc('indexOf','oo->i');
-  let __v2=await __v1!.call(arr,val) as any;
+ async setIntercepptOnBackPressed(b:boolean):Promise<void>{
+  let __v1=await this.ensureFunc('setIntercepptOnBackPressed','c->');
+  let __v2=await __v1!.call(b);
+ }
+ async getExtraUIEvent():Promise<RpcExtendClientObject>{
+  let __v1=await this.ensureFunc('getExtraUIEvent','->o');
+  let __v2=await __v1!.call() as any;
+  return __v2;
+ }
+ async _backPressed():Promise<boolean>{
+  let __v1=await this.ensureFunc('_backPressed','->c');
+  let __v2=await __v1!.call() as any;
   return __v2;
  }
  async createTouchPointer(init:Uint8Array):Promise<RpcExtendClientObject>{

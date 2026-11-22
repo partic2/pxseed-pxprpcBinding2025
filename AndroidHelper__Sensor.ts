@@ -69,6 +69,11 @@ export class Invoker{
   let __v2=await __v1!.call(event) as any;
   return __v2;
  }
+ async describeRunningSensors():Promise<Uint8Array>{
+  let __v1=await this.ensureFunc('describeRunningSensors','->b');
+  let __v2=await __v1!.call() as any;
+  return __v2;
+ }
  async onAccuracyChanged(sensor:RpcExtendClientObject,accuracy:number):Promise<void>{
   let __v1=await this.ensureFunc('onAccuracyChanged','oi->');
   let __v2=await __v1!.call(sensor,accuracy);

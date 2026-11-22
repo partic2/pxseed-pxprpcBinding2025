@@ -17,14 +17,6 @@ export class Invoker{
   let __v1=await this.ensureFunc('close','->');
   let __v2=await __v1!.call();
  }
- async initCameraFlashLight():Promise<void>{
-  let __v1=await this.ensureFunc('initCameraFlashLight','->');
-  let __v2=await __v1!.call();
- }
- async initNotifyChannel():Promise<void>{
-  let __v1=await this.ensureFunc('initNotifyChannel','->');
-  let __v2=await __v1!.call();
- }
  async hasVibrator():Promise<boolean>{
   let __v1=await this.ensureFunc('hasVibrator','->c');
   let __v2=await __v1!.call() as any;

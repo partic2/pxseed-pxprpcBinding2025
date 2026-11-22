@@ -26,6 +26,11 @@ export class Invoker{
   let __v2=await __v1!.call() as any;
   return __v2;
  }
+ async getScanResultInfo():Promise<Uint8Array>{
+  let __v1=await this.ensureFunc('getScanResultInfo','->b');
+  let __v2=await __v1!.call() as any;
+  return __v2;
+ }
  async packScanResult(l:RpcExtendClientObject):Promise<Uint8Array>{
   let __v1=await this.ensureFunc('packScanResult','o->b');
   let __v2=await __v1!.call(l) as any;

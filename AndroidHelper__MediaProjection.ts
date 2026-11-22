@@ -13,11 +13,6 @@ export class Invoker{
  async ensureFunc(name:string,typedecl:string){
     return await getRpcFunctionOn(this.rpc__client!,this.RemoteName+'.'+name, typedecl);
  }
- async mediaProjectionRequest(param:RpcExtendClientObject,result:RpcExtendClientObject):Promise<boolean>{
-  let __v1=await this.ensureFunc('mediaProjectionRequest','oo->c');
-  let __v2=await __v1!.call(param,result) as any;
-  return __v2;
- }
  async startScreenCapture(sur:RpcExtendClientObject):Promise<void>{
   let __v1=await this.ensureFunc('startScreenCapture','o->');
   let __v2=await __v1!.call(sur);

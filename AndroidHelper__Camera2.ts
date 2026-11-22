@@ -53,10 +53,6 @@ export class Invoker{
   let __v2=await __v1!.call() as any;
   return __v2;
  }
- async prepareCaptureRequest(camWrap:RpcExtendClientObject,capReq:RpcExtendClientObject):Promise<void>{
-  let __v1=await this.ensureFunc('prepareCaptureRequest','oo->');
-  let __v2=await __v1!.call(camWrap,capReq);
- }
  async requestAutoFocusAndAdjust(camWrap:RpcExtendClientObject,x:number,y:number,width:number,height:number):Promise<void>{
   let __v1=await this.ensureFunc('requestAutoFocusAndAdjust','oiiii->');
   let __v2=await __v1!.call(camWrap,x,y,width,height);
@@ -87,8 +83,8 @@ export class Invoker{
   let __v2=await __v1!.call(img) as any;
   return __v2;
  }
- async waitForImageAvailable(camDev:RpcExtendClientObject):Promise<RpcExtendClientObject>{
-  let __v1=await this.ensureFunc('waitForImageAvailable','o->o');
+ async waitForImageAvailable(camDev:RpcExtendClientObject):Promise<boolean>{
+  let __v1=await this.ensureFunc('waitForImageAvailable','o->c');
   let __v2=await __v1!.call(camDev) as any;
   return __v2;
  }

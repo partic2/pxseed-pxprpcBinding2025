@@ -37,14 +37,22 @@ export class Invoker{
   let __v1=await this.ensureFunc('requestOpenSetting','s->');
   let __v2=await __v1!.call(setting);
  }
- async getSettingProviderList():Promise<string>{
-  let __v1=await this.ensureFunc('getSettingProviderList','->s');
+ async getSettingProviderList():Promise<RpcExtendClientObject>{
+  let __v1=await this.ensureFunc('getSettingProviderList','->o');
   let __v2=await __v1!.call() as any;
   return __v2;
  }
  async requestOpenApplication(packageName:string,componentName:string,action:string):Promise<void>{
   let __v1=await this.ensureFunc('requestOpenApplication','sss->');
   let __v2=await __v1!.call(packageName,componentName,action);
+ }
+ async requestStartService(packageName:string,componentName:string,action:string):Promise<void>{
+  let __v1=await this.ensureFunc('requestStartService','sss->');
+  let __v2=await __v1!.call(packageName,componentName,action);
+ }
+ async startActivity(activityName:string,packageName:string):Promise<void>{
+  let __v1=await this.ensureFunc('startActivity','ss->');
+  let __v2=await __v1!.call(activityName,packageName);
  }
  async requestEnableBluetooth():Promise<void>{
   let __v1=await this.ensureFunc('requestEnableBluetooth','->');
